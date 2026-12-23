@@ -1,0 +1,17 @@
+{$PLANNER_DOMAIN} {
+    basic_auth {
+        import users.caddy
+    }
+    request_body {
+        max_size 65536
+    }
+    header {
+        -Server
+        Strict-Transport-Security "max-age=2592000"
+    }
+    reverse_proxy app:8000 {
+        header_up -Authorization
+        header_up X-Planner-User {http.auth.user.id}
+        header_up X-Planner-Proxy {env.PLANNER_PROXY_TOKEN}
+    }
+}

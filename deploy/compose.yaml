@@ -1,0 +1,62 @@
+name: juchang
+services:
+  app:
+    build:
+      context: ..
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 150s
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PLANNER_ENV: production
+      PLANNER_DB: /data/${PLANNER_DB_FILE:-campus.db}
+      PLANNER_DOMAIN: ${PLANNER_DOMAIN:?Set PLANNER_DOMAIN in site.env}
+      PLANNER_PROXY_TOKEN: ${PLANNER_PROXY_TOKEN:?Set PLANNER_PROXY_TOKEN in site.env}
+      PLANNER_PARALLELISM: ${PLANNER_PARALLELISM:-4}
+      PLANNER_WRITES_PER_MINUTE: ${PLANNER_WRITES_PER_MINUTE:-40}
+      PLANNER_BASE_URL: ${PLANNER_BASE_URL:-}
+      PLANNER_MODEL: ${PLANNER_MODEL:-}
+      PLANNER_API_KEY: ${PLANNER_API_KEY:-}
+      PLANNER_TIMEOUT: ${PLANNER_TIMEOUT:-60}
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      - planner_data:/data
+    logging: &logs
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      PLANNER_DOMAIN: ${PLANNER_DOMAIN:?Set PLANNER_DOMAIN in site.env}
+      PLANNER_PROXY_TOKEN: ${PLANNER_PROXY_TOKEN:?Set PLANNER_PROXY_TOKEN in site.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - type: bind
+        source: ./users.caddy
+        target: /etc/caddy/users.caddy
+        read_only: true
+        bind:
+          create_host_path: false
+      - caddy_data:/data
+      - caddy_config:/config
+    logging: *logs
+
+volumes:
+  planner_data:
+  caddy_data:
+  caddy_config:

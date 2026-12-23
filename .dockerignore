@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!requirements-runtime.txt
+!planner/
+!planner/*.py
+!web/
+!web/*.html
+!web/*.css
+!web/*.js
+!web/*.svg
+!web/venues/
+!web/venues/*.svg

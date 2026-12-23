@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+runtime/
+*.pyc
+deploy/site.env
+deploy/users.caddy
+*.sqlite*
+*.db*
+backups/

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>聚场 · 校园活动策划</title>
+  <link rel="icon" href="./logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./studio.css">
+  <script src="./client.js" defer></script>
+  <script src="./studio.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div id="shell">
+    <aside id="sidebar">
+      <div class="brand"><img src="./logo.svg" width="38" height="38" alt=""><div>聚场<span>校园活动策划</span></div>
+        <button class="icon mobile" data-act="close" aria-label="收起菜单" data-icon="x"></button></div>
+      <button class="primary" id="new" data-act="new"><i data-icon="plus"></i>新建活动</button>
+      <button class="link" data-act="ideas"><i data-icon="spark"></i>创意工坊</button>
+      <button class="link" data-act="catalog"><i data-icon="building"></i>场地与价目表</button>
+      <button class="link" data-act="document"><i data-icon="book"></i>活动策划书</button>
+      <div class="navtitle">历史会话</div>
+      <nav id="sessions" aria-label="历史会话"></nav>
+      <div id="sidefoot"><span class="dot"></span><div><strong id="mode">正在连接</strong><small id="account"></small><small>教学数据 · 不执行实际预约</small></div></div>
+    </aside>
+    <div id="mask" data-act="close"></div>
+    <main>
+      <header>
+        <button class="icon mobile" data-act="menu" data-icon="menu" aria-label="展开菜单"></button>
+        <h1 id="title">策划工作台</h1>
+        <span id="saved"></span>
+        <button class="link compact" id="export" data-act="export" aria-label="导出方案" disabled><i data-icon="download"></i>导出方案</button>
+        <button class="link compact narrow" data-act="plan"><i data-icon="panel"></i>方案</button>
+      </header>
+      <div id="workspace">
+        <section id="chat" aria-label="策划对话">
+          <div id="feed" aria-live="polite"></div>
+          <div id="compose">
+            <div id="failure" role="alert" hidden><span id="failureMsg"></span>
+              <button id="retry" data-act="retry">重试</button>
+              <button data-icon="x" data-act="hide-error" aria-label="关闭提示"></button></div>
+            <div id="tips"></div>
+            <form id="box"><textarea id="input" rows="2" maxlength="2000" placeholder="描述活动，或修改人数、预算和时间…" aria-label="活动需求"></textarea>
+              <div class="controls"><button type="button" data-act="form" class="link"><i data-icon="sliders"></i>填写条件</button><button type="button" data-act="ideas" class="link"><i data-icon="spark"></i>创意</button>
+              <span>Enter 发送</span><button type="submit" id="send" aria-label="发送消息" data-icon="arrow"></button></div></form>
+          </div>
+        </section>
+        <section id="result" aria-label="当前方案">
+          <div class="result-title"><i data-icon="panel"></i>活动方案<button class="icon narrow" data-act="close" aria-label="关闭方案" data-icon="x"></button></div>
+          <div id="details"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialogtitle"><h2 id="dialogTitle"></h2>
+      <button type="button" class="icon" data-act="dismiss" data-icon="x" aria-label="关闭窗口" title="关闭窗口 (Esc)" autofocus></button>
+    </div>
+    <div id="dialogbody" tabindex="0" role="region" aria-labelledby="dialogTitle"></div>
+  </dialog>
+  <div id="notice" role="alert" hidden></div>
+</body>
+</html>
